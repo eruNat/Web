@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxVideo = document.getElementById('lightboxVideo');
   const lightboxTitle = document.getElementById('lightboxTitle');
   const lightboxCategory = document.getElementById('lightboxCategory');
   const lightboxDesc = document.getElementById('lightboxDesc');
@@ -19,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.tile').forEach((tile) => {
     tile.addEventListener('click', () => {
       const img = tile.querySelector('img');
+      const videoSrc = tile.dataset.video;
       const buyUrl = tile.dataset.buyUrl;
 
       lightboxImg.src = img.src;
@@ -34,6 +36,24 @@ document.addEventListener('DOMContentLoaded', () => {
         lightboxBuy.classList.add('hidden');
       }
 
+      if (videoSrc) {
+        lightboxImg.style.display = 'none';
+        lightboxImg.src = '';
+
+        lightboxVideo.style.display = 'block';
+        lightboxVideo.src = videoSrc;
+        lightboxVideo.muted = true;
+        lightboxVideo.play().catch(() => {});
+      } else {
+        lightboxVideo.pause();
+        lightboxVideo.removeAttribute('src');
+        lightboxVideo.style.display = 'none';
+
+        lightboxImg.style.display = 'block';
+        lightboxImg.src = img ? img.src : '';
+        lightboxImg.alt = img ? img.alt : '';
+      }
+
       drawer.classList.remove('open');
       lightbox.classList.add('open');
       lightbox.setAttribute('aria-hidden', 'false');
@@ -44,6 +64,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeLightbox = () => {
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
+    lightboxVideo.pause();
+    lightboxVideo.removeAttribute('src');
+    lightboxVideo.load();
   };
 
   lightboxClose.addEventListener('click', closeLightbox);
