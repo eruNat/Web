@@ -78,6 +78,13 @@ body {
   letter-spacing: 0.05em;
 }
 
+.lightbox-specs {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  opacity: 0.78;
+  letter-spacing: 0.02em;
+}
+
 /* Lightbox Modal */
 .lightbox {
   position: fixed;

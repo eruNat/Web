@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxTitle = document.getElementById('lightboxTitle');
   const lightboxCategory = document.getElementById('lightboxCategory');
   const lightboxDesc = document.getElementById('lightboxDesc');
+  const lightboxSpecs = document.getElementById('lightboxSpecs');
   const lightboxBuy = document.getElementById('lightboxBuy');
   const lightboxClose = document.getElementById('lightboxClose');
 
@@ -22,12 +23,21 @@ document.addEventListener('DOMContentLoaded', () => {
       const img = tile.querySelector('img');
       const videoSrc = tile.dataset.video;
       const buyUrl = tile.dataset.buyUrl;
+      const specs = tile.dataset.specs?.trim();
 
       lightboxImg.src = img.src;
       lightboxImg.alt = img.alt;
       lightboxTitle.textContent = tile.dataset.title || '';
       lightboxCategory.textContent = tile.dataset.category || '';
       lightboxDesc.textContent = tile.dataset.description || '';
+
+      if (specs) {
+        lightboxSpecs.textContent = specs;
+        lightboxSpecs.style.display = '';
+      } else {
+        lightboxSpecs.textContent = '';
+        lightboxSpecs.style.display = 'none';
+      }
 
       if (buyUrl) {
         lightboxBuy.href = buyUrl;

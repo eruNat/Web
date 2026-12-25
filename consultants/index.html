@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eruNat | Trade & Art Consultants</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <main class="gallery">
+
+    <article class="tile" 
+      data-title="theAwakeGallery" 
+      data-category="Ambient Art" 
+      data-description="Interactive ambient nature series that allows you to select your mood."
+      data-specs="USB-C 5V • 60cmx40cm • Limited run"
+      data-video="../videos/"
+      data-buy-url="">
+      <img src="../images/" alt="theAwakeGallery ambient art" />
+      <div class="tile-caption">
+        <span class="tile-category">Ambient Art</span>
+        <h2 class="tile-title">theAwakeGallery</h2>
+      </div>
+    </article>
+    
+    <article class="tile" 
+      data-title="theAwakeZebra" 
+      data-category="Ambient Art" 
+      data-description="Interactive ambient nature series that allows you to select your mood."
+      data-specs="USB-C 5V • 20cmx30cm • Limited run"
+      data-video="../videos/theAwakeZebra720p.mp4"
+      data-buy-url="">
+      <img src="../images/awakeZebra.webp" alt="theAwakeZebra ambient art" />
+      <div class="tile-caption">
+        <span class="tile-category">Ambient Art</span>
+        <h2 class="tile-title">theAwakeZebra</h2>
+      </div>
+    </article>
+
+    <article class="tile" 
+      data-title="theAwakeMountain" 
+      data-category="Ambient Art" 
+      data-description="Interactive ambient nature series that allows you to select your mood."
+      data-specs="USB-C 5V • 20cmx30cm • Limited run"
+      data-video="../videos/theAwakeMountainWall720p.mp4"
+      data-buy-url="">
+      <img src="../images/awakeMountain.webp" alt="theAwakeMountain ambient art" />
+      <div class="tile-caption">
+        <span class="tile-category">Ambient Art</span>
+        <h2 class="tile-title">theAwakeMountain</h2>
+      </div>
+    </article>
+
+    <article class="tile" 
+      data-title="theStairs" 
+      data-category="Photography" 
+      data-description="minimal architectural print."
+      data-specs="350 dpi • 3:2 • Archival matte print or framed • Open edition"
+      data-buy-url="">
+      <img src="../images/TheStairs.webp" alt="Stairway from the top" />
+      <div class="tile-caption">
+        <span class="tile-category">Photography</span>
+        <h2 class="tile-title">theStairs</h2>
+      </div>
+    </article>
+
+    <article class="tile" 
+      data-title="Dramatica" 
+      data-category="Photography" 
+      data-description="minimal Nautical print."
+      data-specs="350 dpi • 3:2 • Archival matte print or framed • Open edition"
+      data-buy-url="">
+      <img src="../images/Dramatica.webp" alt="Stairway from the top" />
+      <div class="tile-caption">
+        <span class="tile-category">Photography</span>
+        <h2 class="tile-title">Dramatica</h2>
+      </div>
+    </article>
+
+    <article class="tile" 
+      data-title="Among the Stones" 
+      data-category="Photography" 
+      data-description="Take a moment to pause. Fine art nature print."
+      data-specs="350 dpi • 3:2, 4:3 • Archival matte print or framed • Open edition"
+      data-buy-url="">
+      <img src="../images/AmongTheRocks.webp" alt="Stones among calm flowing water" />
+      <div class="tile-caption">
+        <span class="tile-category">Photography</span>
+        <h2 class="tile-title">Among the Stones</h2>
+      </div>
+    </article>
+
+    <article class="tile" 
+      data-title="theShells" 
+      data-category="Photography" 
+      data-description="Take a moment to pause. A print that draws you in."
+      data-specs="350 dpi • 7:5, 16:9 • Archival matte print or framed • Open edition"
+      data-buy-url="">
+      <img src="../images/Shells_16x9.webp" alt="Shells like an eye" />
+      <div class="tile-caption">
+        <span class="tile-category">Photography</span>
+        <h2 class="tile-title">theShells</h2>
+      </div>
+    </article>
+
+    <article class="tile" 
+      data-title="Yellow Doors" 
+      data-category="Photography" 
+      data-description="Mediterranean architectural print."
+      data-specs="350 dpi • 2:3, 5:4 • Archival matte print or framed • Open edition"
+      data-buy-url="">
+      <img src="../images/YellowDoors.webp" alt="Yellow Mediterranean style architecture" />
+      <div class="tile-caption">
+        <span class="tile-category">Photography</span>
+        <h2 class="tile-title">Yellow Doors</h2>
+      </div>
+    </article>
+
+    <article class="tile" 
+      data-title="Seagull Stare" 
+      data-category="Photography" 
+      data-description="What are you going to do about it? Fine art wildlife print."
+      data-specs="350 dpi • 3:2, 4:3, 16:9 • Archival matte print or framed • Open edition"
+      data-buy-url="">
+      <img src="../images/SeagullStare.webp" alt="Seagull with attitude" />
+      <div class="tile-caption">
+        <span class="tile-category">Photography</span>
+        <h2 class="tile-title">Seagull Stare</h2>
+      </div>
+    </article>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <video id="lightboxVideo" controls autoplay loop muted playsinline style="display: none;"></video>
+      <div class="lightbox-bar">
+        <div>
+          <span class="tile-category" id="lightboxCategory"></span>
+          <h3 id="lightboxTitle"></h3>
+          <p id="lightboxDesc"></p>
+          <p class="lightbox-specs" id="lightboxSpecs"></p>
+        </div>
+        <a id="lightboxBuy" class="buy-btn" href="#" target="_blank" rel="noopener">Purchase</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-up About/Contact Drawer -->
+  <section class="drawer" id="aboutDrawer">
+    <div class="drawer-content">
+      <div>
+        <h3>About eruNat</h3>
+        <p>While on a hike one day I thought how cool it would be to have a piece of this nature in your home. 
+          Nature brings me calm and clarity—it would be great to pass that on to others. 
+          Custom sizes and moods are available to fit your space.</p>
+      </div>
+      <div>
+        <h3>Connect & Shop</h3>
+        <div class="links">
+          <a href="mailto:5.danmey@gmail.com">Email</a>
+          <a href="https://wa.me/+27662321905">WhatsApp</a>
+          <a href="https://www.instagram.com/lecterdan/?hl=en">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="brand">
+      <img src="../assets/eruNatGrowLogo_mono.png" alt="eruNat logo" class="footer-logo" />
+      eruNat <span>Ambient Art • Photography • 3D Design</span>
+    </div>
+    <button class="nav-btn" id="drawerToggle">About / Contact</button>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>
